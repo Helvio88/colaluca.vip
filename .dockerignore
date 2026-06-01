@@ -1,0 +1,28 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build artifacts
+dist
+*.log
+
+# Git and IDE
+.git
+.gitignore
+.idea
+.vscode
+
+# Documentation and notes
+README.md
+ideas.md
+*.md
+
+# Docker (prevent recursive copy issues)
+Dockerfile
+.dockerignore
+docker-compose*.yml
+nginx/
+
+# Misc
+.env*
+.env.local
