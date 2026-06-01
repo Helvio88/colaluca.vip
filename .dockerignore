@@ -21,7 +21,7 @@ ideas.md
 Dockerfile
 .dockerignore
 docker-compose*.yml
-nginx/
+# Note: nginx/ is intentionally NOT excluded — Dockerfile copies nginx/default.conf
 
 # Misc
 .env*
