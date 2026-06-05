@@ -6,7 +6,7 @@ Website for Ricardo Colaluca — Personal Branding & Colorimetria.
 
 This is a modern, high-end static website built for Ricardo Colaluca. It is designed to feel premium, fast, and intentional.
 
-The project is fully static and ships via Docker.
+The project is fully static and can be deployed to any static host or CDN.
 
 ## Tech Stack
 
@@ -16,7 +16,6 @@ The project is fully static and ships via Docker.
 - **Routing**: Wouter
 - **Animations**: Framer Motion
 - **Icons**: Lucide React
-- **Deployment**: Docker (multi-stage build serving with Nginx)
 
 ## Getting Started
 
@@ -38,7 +37,13 @@ The site will be available at `http://localhost:3000`.
 pnpm build
 ```
 
-The output is generated in `dist/public/`.
+The output is generated in `out/` (static files ready for nginx).
+
+### Preview Production Build
+
+```bash
+pnpm preview
+```
 
 ### Type Checking
 
@@ -46,31 +51,23 @@ The output is generated in `dist/public/`.
 pnpm check
 ```
 
-## Docker Deployment
+## Deployment
 
-A production-ready multi-stage `Dockerfile` is included.
+Build the site with `pnpm build`. The `out/` directory contains the production bundle.
 
-### Build the image
+### Nginx (Docker)
 
-```bash
-docker build -t colaluca-vip .
-```
-
-### Run locally
+Mount the build output and SPA config into the official nginx image:
 
 ```bash
-docker run -p 8080:80 colaluca-vip
+pnpm build
+docker run -p 8080:80 \
+  -v "$(pwd)/out:/usr/share/nginx/html:ro" \
+  -v "$(pwd)/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro" \
+  nginx:alpine
 ```
 
-### Production Recommendations
-
-- Run the container on port 80 internally.
-- Place it behind a reverse proxy that handles HTTPS and domain routing.
-- The included `nginx/default.conf` provides:
-  - Proper SPA fallback routing
-  - Long-term caching for hashed assets
-  - Gzip compression
-  - Basic security headers
+`nginx/default.conf` enables SPA fallback for Wouter (`try_files … /index.html`).
 
 ## Project Structure
 
@@ -82,9 +79,9 @@ docker run -p 8080:80 colaluca-vip
 │       ├── components/     # UI components
 │       ├── pages/          # Page components
 │       └── ...
-├── nginx/                  # Nginx configuration (used by Docker)
+├── nginx/                  # Nginx config for serving out/ (SPA fallback)
+├── out/                    # Production build output (generated)
 ├── shared/                 # Shared constants
-├── Dockerfile
 ├── package.json
 └── vite.config.ts
 ```
@@ -102,7 +99,7 @@ docker run -p 8080:80 colaluca-vip
 ## Notes
 
 - All images live in `client/public/images/`.
-- The site uses client-side routing (Wouter). The Nginx config handles fallback correctly.
+- The site uses client-side routing (Wouter). Configure SPA fallback on your host.
 - The current theme is fixed to light mode.
 - The bundle is intentionally kept lean — many heavy shadcn/ui components were removed.
 

@@ -3,6 +3,7 @@ node_modules/
 .pnpm-store/
 
 # Build outputs (Vite)
+out/
 dist/
 dist-ssr/
 *.local
