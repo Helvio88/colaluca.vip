@@ -151,7 +151,7 @@ export default function Home() {
               <span className="italic font-normal text-primary">Personal Branding</span>
             </h1>
             <p className="text-base md:text-lg text-muted-foreground font-light max-w-2xl mx-auto mb-10 leading-relaxed">
-              Descubra sua colorimetria ideal, refine sua identidade visual e projete uma presença de luxo e confiança inabalável através do método exclusivo desenvolvido para Ricardo Colaluca.
+              Descubra sua colorimetria ideal, refine sua identidade visual e projete uma presença de luxo e confiança inabalável através do método exclusivo desenvolvido por Ricardo Colaluca.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button onClick={handleConsultation} size="lg" className="w-full sm:w-auto text-xs tracking-widest uppercase font-semibold px-8 py-6 rounded-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-transform active:scale-95">

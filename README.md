@@ -51,6 +51,10 @@ pnpm preview
 pnpm check
 ```
 
+## Analytics (Plausible)
+
+Plausible is embedded in `client/index.html` (Helv proxy) and copied into `out/index.html` on build. Client-side route changes (Wouter) send extra pageviews via `PlausibleAnalytics`.
+
 ## Deployment
 
 Build the site with `pnpm build`. The `out/` directory contains the production bundle.

@@ -11,6 +11,16 @@ export type Testimonial = {
 
 export const testimonials: Testimonial[] = [
   {
+    id: "fabio-tavian-campos",
+    name: "Fabio Tavian Campos",
+    role: "CEO Duarte Campos Advogados",
+    image: "/images/fabio.png",
+    quote:
+      "Desde que comecei a treinar e fazer consultoria de imagem com o Ricardo, minha transformação foi muito além da estética. Ganhei mais confiança, melhorei minha autoestima, mudei meu corpo e minha mentalidade. Hoje me sinto mais seguro, mais bonito e percebo que minha presença é notada de uma forma diferente. O Ricardo tem a capacidade de enxergar e desenvolver o melhor de cada pessoa. Recomendo de olhos fechados.",
+    rating: 5,
+    featured: true,
+  },
+  {
     id: "chrystian-moraes",
     name: "Chrystian Moraes",
     role: "Personal Trainer",
@@ -37,16 +47,6 @@ export const testimonials: Testimonial[] = [
     image: "/images/caio.png",
     quote:
       "O branding com o Ricardo foi minha virada de chave! Ganhei autoestima e praticidade. Entendo cada look, vendo mais e sobra tempo para o que importa. Sucesso total na rotina e no trabalho!",
-    rating: 5,
-    featured: true,
-  },
-  {
-    id: "fabio-tavian-campos",
-    name: "Fabio Tavian Campos",
-    role: "CEO Duarte Campos Advogados",
-    image: "/images/fabio.png",
-    quote:
-      "Desde que comecei a treinar e fazer consultoria de imagem com o Ricardo, minha transformação foi muito além da estética. Ganhei mais confiança, melhorei minha autoestima, mudei meu corpo e minha mentalidade. Hoje me sinto mais seguro, mais bonito e percebo que minha presença é notada de uma forma diferente. O Ricardo tem a capacidade de enxergar e desenvolver o melhor de cada pessoa. Recomendo de olhos fechados.",
     rating: 5,
     featured: true,
   },
